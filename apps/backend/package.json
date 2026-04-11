@@ -16,9 +16,12 @@
   "dependencies": {
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
+    "axios": "^1.15.0",
+    "common": "*",
     "cors": "^2.8.6",
-    "express": "^5.2.1",
     "db": "*",
-    "common": "*"
+    "express": "^5.2.1",
+    "solana-mpc-tss-lib": "workspace:*",
+    "tss-lib": "workspace:*"
   }
 }

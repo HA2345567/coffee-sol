@@ -1,7 +1,7 @@
 import type { NextFunction, Request, Response } from "express";
 import jwt from "jsonwebtoken";
 import type { JwtPayload } from "jsonwebtoken";
-import { JWT_SECRET } from "./config";
+import { ADMIN_JWT_SECRET, JWT_SECRET } from "./config";
 
 declare global {
     namespace Express {
@@ -38,3 +38,26 @@ export const authMiddleware = (req: Request, res: Response, next: NextFunction) 
         });
     }
 };
+
+export const adminAuthMiddleware = (req:Request,res:Response,next:NextFunction)=>{
+    const header = req.headers.authorization;
+    const token = header?.split("")?.[1];
+
+    if(!token){
+        return res.status(403).json({
+            message: "Missing token"
+        })
+    }
+    try {
+        const {userId} = jwt.verify(token,ADMIN_JWT_SECRET)as JwtPayload;
+        if(userId){
+            req.userId = userId;
+        }
+        next();
+    }catch(e){
+        return res.status(403).json({
+            message: "Token malformed"
+        })
+    }
+
+}

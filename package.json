@@ -19,7 +19,8 @@
   "packageManager": "bun@1.2.19",
   "workspaces": [
     "apps/*",
-    "packages/*"
+    "packages/*",
+    "solana-mpc-tss"
   ],
   "dependencies": {
     "@types/jsonwebtoken": "^9.0.10",

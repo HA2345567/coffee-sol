@@ -1,2 +1,3 @@
 
 export const JWT_SECRET="2333343"
+export const ADMIN_JWT_SECRET="23233243434"

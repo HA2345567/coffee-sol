@@ -1,0 +1,14 @@
+{
+  "name": "tss-lib",
+  "module": "./index.ts",
+  "main": "./index.ts",
+  "types": "./index.d.ts",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}
